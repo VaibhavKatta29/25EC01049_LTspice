@@ -1,0 +1,25 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\Vaibhav Katta\OneDrive\Documents\EDA LAB PROJECTS\LTSPICE_65NM\Draft1.net
+Start Time: Wed Oct 28 21:42:20 2026
+Options:ALLOW_AMBIGUOUS_MODELS
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+WARNING: Node n003 is floating.
+
+C:\Users\Vaibhav Katta\OneDrive\Documents\EDA LAB PROJECTS\LTSPICE_65NM\Draft1.net(3): Missing value, assuming 0V @ DC.
+
+V2 N001 0
+^^^^^^^^^
+.step u0=300
+.step u0=491
+.step u0=700
+Total elapsed time: 0.248 seconds.
+
+Files loaded:
+C:\Users\Vaibhav Katta\OneDrive\Documents\EDA LAB PROJECTS\LTSPICE_65NM\Draft1.net
+C:\Users\Vaibhav Katta\AppData\Local\LTspice\lib\cmp\standard.mos
+C:\Users\Vaibhav Katta\OneDrive\Documents\EDA LAB PROJECTS\LTSPICE_65NM\65nm_bulk_S5_U0.pm
+

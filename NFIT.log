@@ -1,0 +1,20 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\Vaibhav Katta\OneDrive\Documents\EDA LAB PROJECTS\LTSPICE_65NM\NFIT.net
+Start Time: Thu Oct 22 20:55:00 2026
+Options:ALLOW_AMBIGUOUS_MODELS
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+C:\Users\Vaibhav Katta\OneDrive\Documents\EDA LAB PROJECTS\LTSPICE_65NM\NFIT.net(5): Missing value, assuming 0V @ DC.
+
+V1 N002 0
+^^^^^^^^^
+Total elapsed time: 0.087 seconds.
+
+Files loaded:
+C:\Users\Vaibhav Katta\OneDrive\Documents\EDA LAB PROJECTS\LTSPICE_65NM\NFIT.net
+C:\Users\Vaibhav Katta\AppData\Local\LTspice\lib\cmp\standard.mos
+C:\Users\Vaibhav Katta\OneDrive\Documents\EDA LAB PROJECTS\LTSPICE_65NM\65nm_bulk_S6_NFIT.pm
+

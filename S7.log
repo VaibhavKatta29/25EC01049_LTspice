@@ -1,0 +1,18 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\Vaibhav Katta\OneDrive\Documents\EDA LAB PROJECTS\LTSPICE_65NM\S7.net
+Start Time: Sat Nov 14 13:01:30 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+WARNING: Node n004 is floating.
+WARNING: Node n002 is floating.
+
+Total elapsed time: 0.148 seconds.
+
+Files loaded:
+C:\Users\Vaibhav Katta\OneDrive\Documents\EDA LAB PROJECTS\LTSPICE_65NM\S7.net
+C:\Users\Vaibhav Katta\AppData\Local\LTspice\lib\cmp\standard.mos
+C:\Users\Vaibhav Katta\OneDrive\Documents\EDA LAB PROJECTS\LTSPICE_65NM\65nm_bulk_S7.pm
+
