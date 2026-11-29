@@ -18,7 +18,6 @@ The reports are:
 | `S1_2_3_Parametric.asc` | S1–S3 schematic for the basic device simulations. |
 | `S5.asc` | S5 parametric-variation schematic. The saved copy in the folder is set up for the U0 variation. |
 | `NFIT.asc` | S6 schematic using the fitted model card for comparison with TCAD. |
-| `Draft1.asc`, `Draft2.asc` | Additional S6 working schematics used while adjusting/comparing the model. |
 | `S7.asc` | CMOS inverter schematic and DC voltage-transfer simulation. |
 
 LTspice also creates files such as `.raw`, `.log`, `.plt` and `.net` while simulating. These are simulation data, log/error information, plot settings and generated netlists respectively. They are kept where useful for checking or reopening the simulations.
@@ -80,16 +79,7 @@ For the `L` and `W` experiments, the drawn geometry is an instance property of M
 | `S6/` | TCAD/LTspice comparison data, Python script and comparison plots. |
 | `S7/` | S7 inverter-related exported data, Python script and plots. |
 
-### S5 file naming
-
-Inside `S5/`, files are grouped by the parameter name. For example:
-- `S5_NDEP_ID_VG.txt` and `S5_NDEP_ID_VD.txt` – exported LTspice data for the NDEP sweep.
-- `S5_NDEP.xlsx` – Excel workbook containing the data arranged for plotting.
-- `S5_NDEP.py` – Python script used to plot the curves and extract the values.
-
-The same naming pattern is used for the other S5 parameters. The `S5_Python_Curves/` folder contains the corresponding generated figures.
-
-## What each experiment covers
+## A short note on each exercise of the experiment
 
 - **S1 – Model card and operating point:** calculated `Leff`, `Weff` and `Cox`, then compared the drain current for two drawn channel lengths.
 - **S2 – Transfer characteristics:** simulated ID–VG at two drain voltages and extracted the main device parameters.
