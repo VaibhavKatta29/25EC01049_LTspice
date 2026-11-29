@@ -1,54 +1,113 @@
-## LTspice 65nm NMOS - EC2L104
+# LTspice 65nm NMOS – EC2L104
 
-Vaibhav Katta, 25EC01049 (ECE, IIT Bhubaneswar)
-Course: EC2L104 Introduction to EDA Tools, Dr. Akshay K
+This folder contains my LTspice work for the 65nm bulk NMOS exercise. The work starts with the basic device characteristics, then checks how changing model parameters effects the characteristics and compares the LTspice results with TCAD, and finally simulates a CMOS inverter.
 
-This is the repository for LTspice exercise. We were given a 65nm PTM bulk NMOS model card (BSIM4) and had to simulate it, pull out the usual device numbers (Vth, SS, DIBL, Ion/Ioff), see what happens when model parameters change, and finally compare against TCAD and run a CMOS inverter.
+The main device model is the 65nm PTM bulk NMOS BSIM4 model. I have kept the original model file unchanged. Whenever a model parameter had to be modified, I used a separate copy so that the original card is preserved.
 
-The full report is in `25EC01049 VAIBHAV KATTA LTSPICE REPORT.pdf`, `Vaibhav_Katta_LTSPICE_Report_FINAL.docx`.
+The reports are:
+- `25EC01049 VAIBHAV KATTA LTSPICE REPORT.pdf`
+- `Vaibhav_Katta_LTSPICE_Report.docx`
 
-## What each part is
+## Folder contents
 
-# S1 - 
-    Worked out Leff, Weff and Cox from the model card for L = 65nm and 70nm. Id at Vgs = Vds = 1.1V came out as 186.154 uA for 65nm and 172.857 uA for 70nm.
-# S2 - 
-    Id-Vg at Vds = 0.05V and 1.1V. From these I got Vth(lin) = 0.3733V, SS = 89.98 mV/dec (0.05V) and 96.58 mV/dec (1.1V), DIBL = 130.23 mV/V, Ion = 1.1523 mA and Ioff = 66.93 nA at 1.1V.
-# S3 - 
-    Id-Vd for different Vgs, then gds and ro using np.gradient. ro goes from about 60 kOhm at Vgs = 0.3V down to about 3.6 kOhm at 1.5V.
-# S4 - 
-    Compared the nominal model against UA = UB = 0 and VSAT x 100.
-# S5 - 
-    Swept 14 parameters one at a time (VTH0, TOXE, L, XL, LINT, W, WINT, NDEP, NSD, XJ, NGATE, U0, VSAT, RDSW) and extracted Vth, Ion, Ioff and SS for each. Tables are in the report.
-# S6 - 
-    Plotted LTspice against the TCAD data (Id-Vg at Vds = 0.4V and Id-Vd at Vgs = 0.9V). They follow the same trend but don't match exactly.
-# S7 - 
-    CMOS inverter (NMOS 1u/65n, PMOS 2u/65n, VDD = 1V) with a DC sweep of Vin for the VTC.
+### Main LTspice files
 
-## Folder layout
+| File | Purpose |
+|---|---|
+| `65NM.asc` | S4 physics check schematic; used for the high-VSAT case. |
+| `S1_2_3_Parametric.asc` | S1–S3 schematic for the basic device simulations. |
+| `S5.asc` | S5 parametric-variation schematic. The saved copy in the folder is set up for the U0 variation. |
+| `NFIT.asc` | S6 schematic using the fitted model card for comparison with TCAD. |
+| `Draft1.asc`, `Draft2.asc` | Additional S6 working schematics used while adjusting/comparing the model. |
+| `S7.asc` | CMOS inverter schematic and DC voltage-transfer simulation. |
 
-- `*.asc` - LTspice schematics. `S1_2_3_Parametric.asc` is for S1 to S3, `65NM.asc` for the VSAT case in S4, `S5.asc` for the S5 sweeps, `NFIT.asc`, `Draft1.asc` and `Draft2.asc` for S6, and `S7.asc` for the inverter. `Draft3.asc` and `Draft4.asc` are empty.
-- `65nm_bulk*.pm` - model cards. The plain one is the nominal card and the others are copies with one thing changed for each experiment.
-- `*.raw`, `*.log`, `*.plt` - LTspice output files.
-- `S2/`, `S3/`, `S4/`, `S6/`, `S7/` - exported data, Python scripts and plots for each part.
-- `S5/` - exported data, Excel sheets and a Python script for each parameter.
-- `S5 LTSPICE IMAGES/` - screenshots of the LTspice plots for S5.
-- `S5_Python_Curves/` - the matplotlib plots for S5.
+LTspice also creates files such as `.raw`, `.log`, `.plt` and `.net` while simulating. These are simulation data, log/error information, plot settings and generated netlists respectively. They are kept where useful for checking or reopening the simulations.
 
-## Running it
+### Model files (`.pm`)
 
-I needed LTspice (free from Analog Devices; I used version 26.0.2 on Windows) and Python 3 with numpy, pandas and matplotlib:
+The `.pm` files are SPICE model cards. They define the electrical behaviour of the MOSFET; the transistor instance in the schematic selects a model by its model name.
 
-    pip install numpy pandas matplotlib
+**Original model**
+- `65nm_bulk.pm` – original 65nm PTM bulk NMOS BSIM4 model card. This is kept as the reference copy and should not be edited directly.
 
-To simulate, open a `.asc` file in LTspice and press Run. Keep the matching `.pm` file in the same folder, because the schematic loads it with `.inc`. The schematics also use `.OPTIONS ALLOW_AMBIGUOUS_MODELS`, otherwise the model name clashes with LTspice's built-in ones.
+**S4 model variations**
+- `65nm_bulk_100vsat.pm` – copy with `VSAT` multiplied by 100 for the high-field velocity-saturation physics check.
+- `65nm_bulk_no_UA_UB.pm` – copy with `UA = 0` and `UB = 0` for the mobility-degradation check.
 
-To plot, go into the folder and run the script from there, since the scripts read their data files by relative path. For example:
+**S2 and S3 model copies**
+- `65nm_bulk_S2.pm` – model copy used with the S1–S3 schematic for the transfer-characteristic work.
+- `65nm_bulk_S3.pm` – separate model copy associated with the S3 output-characteristic work.
 
-    cd S6
-    python S6.py
+**S5 parameter-variation copies**
 
-## Notes
+Each of these is a separate copy of the original model card. The parameter being studied is replaced by a parameter expression and stepped from the schematic. The model name inside each card is given below; the M1 model name in the schematic must match it.
 
-- Unless stated otherwise the device is W = 1um, L = 65nm.
-- Vth is given two ways in the report: linear extrapolation (Vth,lin) and constant current (Vth,cc).
-- The model card is from the PTM project (ASU).
+| Model file | Parameter varied | Model name |
+|---|---|---|
+| `65nm_bulk_S5_VTH.pm` | `VTH0` | `nmos_vth` |
+| `65nm_bulk_S5_TOXE.pm` | `TOXE` | `nmos_toxe` |
+| `65nm_bulk_S5_L.pm` | Drawn channel length `L` is varied at the transistor instance | `nmos_l` |
+| `65nm_bulk_S5_XL.pm` | `XL` | `nmos_xl` |
+| `65nm_bulk_S5_LINT.pm` | `LINT` | `nmos_lint` |
+| `65nm_bulk_S5_W.pm` | Drawn width `W` is varied at the transistor instance | `nmos_w` |
+| `65nm_bulk_S5_WINT.pm` | `WINT` | `nmos_wint` |
+| `65nm_bulk_S5_NDEP.pm` | `NDEP` | `nmos_ndep` |
+| `65nm_bulk_S5_NSD.pm` | `NSD` | `nmos_nsd` |
+| `65nm_bulk_S5_XJ.pm` | `XJ` | `nmos_xj` |
+| `65nm_bulk_S5_NGATE.pm` | `NGATE` | `nmos_ngate` |
+| `65nm_bulk_S5_U0.pm` | `U0` | `nmos_u0` |
+| `65nm_bulk_S5_VSAT.pm` | `VSAT` | `nmos_vsat` |
+| `65nm_bulk_S5_RDSW.pm` | `RDSW` | `nmos_rdsw` |
+
+For the `L` and `W` experiments, the drawn geometry is an instance property of M1, not a model-card parameter. Those values are stepped in the schematic; the corresponding `.pm` copies provide separate model names for the experiments. `XL`, `LINT`, `WINT` and the other listed model parameters are changed in the relevant model-card copy.
+
+**S6 and S7 model files**
+- `65nm_bulk_S6_NFIT.pm` – fitted model used for the S6 comparison against TCAD. It contains several tuned parameters, so it is not the untouched nominal model.
+- `65nm_bulk_S7.pm` – NMOS model copy used for the CMOS inverter in S7. The PMOS model is defined in the inverter setup/model data.
+
+**Important:** Do not include several alternative copies of the same NMOS model in one schematic unless that is intentional. Include the model file for the experiment being run, and make sure the transistor's model name matches the `.model` name inside that file. Some schematics use `.OPTIONS ALLOW_AMBIGUOUS_MODELS`; this was added during the work to handle model-name conflicts, but using unique model names and the correct include file is still important.
+
+### Work folders
+
+| Folder | Contents |
+|---|---|
+| `S2/` | S2 exported transfer-characteristic data, Python script, and generated plots. |
+| `S3/` | S3 output-characteristic data, Python script, and plots including the `gds` result. |
+| `S4/` | S4 exported data and Python scripts for comparing the original model with the `UA = UB = 0` and `VSAT × 100` cases. |
+| `S5/` | S5 exported ID–VG and ID–VD data, Excel workbooks, and Python scripts for the parameter variations. |
+| `S5 LTSPICE IMAGES/` | Screenshots of the S5 characteristics from LTspice. |
+| `S5_Python_Curves/` | Python-generated S5 plots, including the ID–VG and ID–VD curves. |
+| `S6/` | TCAD/LTspice comparison data, Python script and comparison plots. |
+| `S7/` | S7 inverter-related exported data, Python script and plots. |
+
+### S5 file naming
+
+Inside `S5/`, files are grouped by the parameter name. For example:
+- `S5_NDEP_ID_VG.txt` and `S5_NDEP_ID_VD.txt` – exported LTspice data for the NDEP sweep.
+- `S5_NDEP.xlsx` – Excel workbook containing the data arranged for plotting.
+- `S5_NDEP.py` – Python script used to plot the curves and extract the values.
+
+The same naming pattern is used for the other S5 parameters. The `S5_Python_Curves/` folder contains the corresponding generated figures.
+
+## What each experiment covers
+
+- **S1 – Model card and operating point:** calculated `Leff`, `Weff` and `Cox`, then compared the drain current for two drawn channel lengths.
+- **S2 – Transfer characteristics:** simulated ID–VG at two drain voltages and extracted the main device parameters.
+- **S3 – Output characteristics:** simulated ID–VD for different gate voltages and calculated `gds` and output resistance.
+- **S4 – Physics check:** compared the nominal model with the `UA = UB = 0` and `VSAT × 100` cases.
+- **S5 – Parametric variation:** varied one parameter at a time and plotted ID–VG at `VDS = 0.4 V` and ID–VD at `VGS = 1.1 V`. The parameters are `VTH0`, `TOXE`, `L`, `XL`, `LINT`, `W`, `WINT`, `NDEP`, `NSD`, `XJ`, `NGATE`, `U0`, `VSAT` and `RDSW`.
+- **S6 – Comparison with TCAD:** compared the LTspice characteristics with the TCAD data and adjusted the model for a closer match.
+- **S7 – CMOS inverter:** simulated the inverter voltage-transfer characteristic using a DC sweep of the input voltage.
+
+
+### Python
+
+Python 3 is used for reading the exported data, plotting the curves and extracting parameters. The scripts use:
+- `numpy`
+- `pandas`
+- `matplotlib`
+- `openpyxl` (needed by pandas for Excel `.xlsx` files)
+
+
+
+
